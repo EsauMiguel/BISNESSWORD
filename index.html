@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>NEGOWORD</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TradeFlow</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo">
+                <i class="fas fa-handshake"></i>
+                <span>Trade<span class="accent">Flow</span></span>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="overview">
+                <i class="fas fa-chart-pie"></i>
+                <span>Visão Geral</span>
+            </a>
+            <a href="#" class="nav-item" data-section="oportunidades">
+                <i class="fas fa-search-dollar"></i>
+                <span>Oportunidades</span>
+                <span class="badge" id="badgeOportunidades">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="negociacoes">
+                <i class="fas fa-handshake"></i>
+                <span>Negociações</span>
+                <span class="badge" id="badgeNegociacoes">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="contratos">
+                <i class="fas fa-file-signature"></i>
+                <span>Contratos</span>
+            </a>
+            <a href="#" class="nav-item" data-section="pagamentos">
+                <i class="fas fa-wallet"></i>
+                <span>Pagamentos</span>
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">US</div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Usuário</span>
+                    <span class="user-plan" id="userPlan">Starter</span>
+                </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar oportunidades, negociações...">
+            </div>
+
+            <div class="top-actions">
+                <button class="btn btn-primary" onclick="novaDemanda()">
+                    <i class="fas fa-plus"></i>
+                    <span>Nova Demanda</span>
+                </button>
+                <div class="notifications">
+                    <button class="btn btn-ghost" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot" id="notifDot"></span>
+                    </button>
+                    <div class="notifications-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h4>Notificações</h4>
+                            <button onclick="marcarTodasLidas()">Marcar lidas</button>
+                        </div>
+                        <div class="notif-list" id="notifList">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-area" id="contentArea">
+            <!-- Visão Geral -->
+            <section class="dashboard-section active" id="section-overview">
+                <div class="section-header-compact">
+                    <h1>Visão Geral</h1>
+                    <p>Bem-vindo de volta, <span id="welcomeName">usuário</span>!</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statNegociacoesAtivas">0</span>
+                            <span class="stat-label">Negociações Ativas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statFechadas">0</span>
+                            <span class="stat-label">Negócios Fechados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statVolume">R$ 0</span>
+                            <span class="stat-label">Volume Negociado</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statScore">0</span>
+                            <span class="stat-label">Score de Negociador</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-col">
+                        <div class="panel glass-card">
+                            <div class="panel-header">
+                                <h3>Matches Recomendados</h3>
+                                <a href="#" onclick="showSection('oportunidades')">Ver todos</a>
+                            </div>
+                            <div class="match-list" id="matchList">
+                                <!-- Preenchido via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-col">
+                        <div class="panel glass-card">
+                            <div class="panel-header">
+                                <h3>Negociações Recentes</h3>
+                                <a href="#" onclick="showSection('negociacoes')">Ver todas</a>
+                            </div>
+                            <div class="negotiation-list" id="negotiationList">
+                                <!-- Preenchido via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel glass-card">
+                    <div class="panel-header">
+                        <h3>Desempenho</h3>
+                        <select id="chartPeriod" onchange="updateChart()">
+                            <option value="7">Últimos 7 dias</option>
+                            <option value="30">Últimos 30 dias</option>
+                            <option value="90">Últimos 3 meses</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Oportunidades -->
+            <section class="dashboard-section" id="section-oportunidades">
+                <div class="section-header-compact">
+                    <h1>Oportunidades</h1>
+                    <p>Matches inteligentes baseados no seu perfil</p>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Setor</label>
+                        <select id="filterSetor" onchange="filtrarOportunidades()">
+                            <option value="">Todos</option>
+                            <option value="tecnologia">Tecnologia</option>
+                            <option value="industria">Indústria</option>
+                            <option value="varejo">Varejo</option>
+                            <option value="servicos">Serviços</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Valor</label>
+                        <select id="filterValor" onchange="filtrarOportunidades()">
+                            <option value="">Qualquer</option>
+                            <option value="0-10000">Até R$ 10k</option>
+                            <option value="10000-50000">R$ 10k - 50k</option>
+                            <option value="50000-100000">R$ 50k - 100k</option>
+                            <option value="100000+">Acima de R$ 100k</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Match Mínimo</label>
+                        <input type="range" id="filterMatch" min="0" max="100" value="70" onchange="filtrarOportunidades()">
+                        <span id="filterMatchValue">70%</span>
+                    </div>
+                </div>
+
+                <div class="opportunities-grid" id="opportunitiesGrid">
+                    <!-- Preenchido via JS -->
+                </div>
+            </section>
+
+            <!-- Negociações -->
+            <section class="dashboard-section" id="section-negociacoes">
+                <div class="section-header-compact">
+                    <h1>Minhas Negociações</h1>
+                    <p>Gerencie todas as suas negociações ativas</p>
+                </div>
+
+                <div class="negotiations-tabs">
+                    <button class="tab-btn active" onclick="filtrarNegociacoes('ativas')">Ativas</button>
+                    <button class="tab-btn" onclick="filtrarNegociacoes('pendentes')">Pendentes</button>
+                    <button class="tab-btn" onclick="filtrarNegociacoes('fechadas')">Fechadas</button>
+                    <button class="tab-btn" onclick="filtrarNegociacoes('canceladas')">Canceladas</button>
+                </div>
+
+                <div class="negotiations-table-container">
+                    <table class="negotiations-table" id="negotiationsTable">
+                        <thead>
+                            <tr>
+                                <th>Parceiro</th>
+                                <th>Assunto</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Atualizado</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="negotiationsTableBody">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Outras seções seriam similares... -->
+        </div>
+    </main>
+
+    <!-- Modal Nova Demanda -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="modal modal-lg glass-card" id="modalDemanda">
+        <div class="modal-header">
+            <h3>Nova Demanda</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="formDemanda" onsubmit="criarDemanda(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <select name="tipo" required>
+                        <option value="compra">Quero Comprar</option>
+                        <option value="venda">Quero Vender</option>
+                        <option value="parceria">Busco Parceria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select name="categoria" required>
+                        <option value="">Selecione</option>
+                        <option value="produtos">Produtos Físicos</option>
+                        <option value="servicos">Serviços</option>
+                        <option value="tecnologia">Tecnologia</option>
+                        <option value="insumos">Insumos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Título</label>
+                <input type="text" name="titulo" required placeholder="Ex: Fornecimento de matéria-prima para indústria têxtil">
+            </div>
+            <div class="form-group">
+                <label>Descrição Detalhada</label>
+                <textarea name="descricao" rows="4" required placeholder="Descreva sua necessidade ou oferta em detalhes..."></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Valor Estimado (R$)</label>
+                    <input type="number" name="valorMin" placeholder="Mínimo">
+                </div>
+                <div class="form-group">
+                    <label>até</label>
+                    <input type="number" name="valorMax" placeholder="Máximo">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Prazo de Entrega</label>
+                    <select name="prazo">
+                        <option value="imediato">Imediato</option>
+                        <option value="7dias">7 dias</option>
+                        <option value="30dias">30 dias</option>
+                        <option value="90dias">90 dias</option>
+                        <option value="flexivel">Flexível</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Localização</label>
+                    <input type="text" name="localizacao" placeholder="Cidade/Estado">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+                Publicar Demanda
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/matching.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Negociação - TradeFlow</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="negotiation-room-body">
+    <!-- Header da Negociação -->
+    <header class="negotiation-header">
+        <div class="header-info">
+            <button class="btn btn-ghost btn-sm" onclick="voltarDashboard()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="negotiation-title">
+                <h2 id="negTitle">Carregando...</h2>
+                <span class="negotiation-id" id="negId">#000000</span>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <div class="negotiation-status" id="negStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Em negociação</span>
+            </div>
+            <button class="btn btn-secondary" onclick="iniciarVideo()">
+                <i class="fas fa-video"></i>
+                Video Chamada
+            </button>
+            <button class="btn btn-primary" onclick="abrirProposta()">
+                <i class="fas fa-file-invoice-dollar"></i>
+                Nova Proposta
+            </button>
+        </div>
+    </header>
+
+    <!-- Área Principal -->
+    <div class="negotiation-layout">
+        <!-- Sidebar de Informações -->
+        <aside class="negotiation-sidebar">
+            <div class="sidebar-section glass-card">
+                <h4>Parceiro</h4>
+                <div class="partner-info">
+                    <div class="partner-avatar" id="partnerAvatar">PN</div>
+                    <div class="partner-details">
+                        <span class="partner-name" id="partnerName">Parceiro</span>
+                        <span class="partner-company" id="partnerCompany">Empresa</span>
+                        <div class="partner-rating">
+                            <i class="fas fa-star"></i>
+                            <span id="partnerScore">4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section glass-card">
+                <h4>Detalhes do Negócio</h4>
+                <div class="detail-item">
+                    <span class="detail-label">Valor Inicial</span>
+                    <span class="detail-value" id="valorInicial">R$ 0,00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Valor Atual</span>
+                    <span class="detail-value highlight" id="valorAtual">R$ 0,00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Prazo</span>
+                    <span class="detail-value" id="prazoNeg">A definir</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Iniciada em</span>
+                    <span class="detail-value" id="dataInicio">--/--/----</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section glass-card">
+                <h4>Progresso</h4>
+                <div class="progress-steps">
+                    <div class="step completed" data-step="contato">
+                        <i class="fas fa-check"></i>
+                        <span>Contato</span>
+                    </div>
+                    <div class="step active" data-step="proposta">
+                        <i class="fas fa-circle"></i>
+                        <span>Proposta</span>
+                    </div>
+                    <div class="step" data-step="negociacao">
+                        <i class="fas fa-circle"></i>
+                        <span>Negociação</span>
+                    </div>
+                    <div class="step" data-step="contrato">
+                        <i class="fas fa-circle"></i>
+                        <span>Contrato</span>
+                    </div>
+                    <div class="step" data-step="pagamento">
+                        <i class="fas fa-circle"></i>
+                        <span>Pagamento</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-secondary btn-full" onclick="gerarContrato()">
+                    <i class="fas fa-file-contract"></i>
+                    Gerar Contrato
+                </button>
+                <button class="btn btn-danger btn-full" onclick="cancelarNegociacao()">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+            </div>
+        </aside>
+
+        <!-- Área de Chat -->
+        <main class="chat-area">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Mensagens preenchidas via JS -->
+            </div>
+
+            <div class="chat-input-area glass-card">
+                <div class="input-actions">
+                    <button class="btn btn-ghost btn-sm" onclick="anexarArquivo()" title="Anexar arquivo">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="btn btn-ghost btn-sm" onclick="inserirTemplate()" title="Template de mensagem">
+                        <i class="fas fa-magic"></i>
+                    </button>
+                </div>
+                <div class="input-wrapper">
+                    <textarea id="chatInput" placeholder="Digite sua mensagem..." rows="1" onkeydown="handleChatKey(event)"></textarea>
+                    <button class="btn btn-primary btn-send" onclick="enviarMensagem()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Painel de Propostas -->
+        <aside class="proposals-panel glass-card" id="proposalsPanel">
+            <div class="panel-header">
+                <h4>Histórico de Propostas</h4>
+                <button class="btn btn-ghost btn-sm" onclick="toggleProposals()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="proposals-list" id="proposalsList">
+                <!-- Propostas preenchidas via JS -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal de Proposta -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="modal glass-card" id="modalProposta">
+        <div class="modal-header">
+            <h3>Nova Proposta</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="formProposta" onsubmit="enviarProposta(event)">
+            <div class="form-group">
+                <label>Tipo de Proposta</label>
+                <select name="tipoProposta" id="tipoProposta" onchange="atualizarFormProposta()">
+                    <option value="preco">Ajuste de Preço</option>
+                    <option value="prazo">Ajuste de Prazo</option>
+                    <option value="condicoes">Condições Comerciais</option>
+                    <option value="completa">Proposta Completa</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="grupoValor">
+                <label>Valor Proposto (R$)</label>
+                <input type="number" name="valor" id="propValor" required>
+                <div class="valor-comparacao" id="valorComparacao"></div>
+            </div>
+
+            <div class="form-group" id="grupoPrazo">
+                <label>Prazo de Entrega</label>
+                <select name="prazo" id="propPrazo">
+                    <option value="imediato">Imediato</option>
+                    <option value="7dias">7 dias úteis</option>
+                    <option value="15dias">15 dias úteis</option>
+                    <option value="30dias">30 dias úteis</option>
+                    <option value="60dias">60 dias úteis</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Condições de Pagamento</label>
+                <select name="pagamento" id="propPagamento">
+                    <option value="avista">À vista</option>
+                    <option value="3070">30% entrada + 70% entrega</option>
+                    <option value="3060">30/60/90 dias</option>
+                    <option value="personalizado">Personalizado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Observações</label>
+                <textarea name="observacoes" rows="3" placeholder="Detalhes adicionais da proposta..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="ultimaProposta">
+                    Esta é minha última proposta (take it or leave it)
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Enviar Proposta
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Modal Video -->
+    <div class="modal modal-video" id="modalVideo">
+        <div class="video-container">
+            <div class="video-local" id="videoLocal">
+                <i class="fas fa-user"></i>
+                <span>Você</span>
+            </div>
+            <div class="video-remote" id="videoRemote">
+                <i class="fas fa-user"></i>
+                <span id="remoteName">Parceiro</span>
+            </div>
+            <div class="video-controls">
+                <button class="btn btn-danger btn-circle" onclick="encerrarVideo()">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+                <button class="btn btn-secondary btn-circle" onclick="toggleMute()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="btn btn-secondary btn-circle" onclick="toggleVideo()">
+                    <i class="fas fa-video"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/negociacao.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Negociação - TradeFlow</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="negotiation-room-body">
+    <!-- Header da Negociação -->
+    <header class="negotiation-header">
+        <div class="header-info">
+            <button class="btn btn-ghost btn-sm" onclick="voltarDashboard()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="negotiation-title">
+                <h2 id="negTitle">Carregando...</h2>
+                <span class="negotiation-id" id="negId">#000000</span>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <div class="negotiation-status" id="negStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Em negociação</span>
+            </div>
+            <button class="btn btn-secondary" onclick="iniciarVideo()">
+                <i class="fas fa-video"></i>
+                Video Chamada
+            </button>
+            <button class="btn btn-primary" onclick="abrirProposta()">
+                <i class="fas fa-file-invoice-dollar"></i>
+                Nova Proposta
+            </button>
+        </div>
+    </header>
+
+    <!-- Área Principal -->
+    <div class="negotiation-layout">
+        <!-- Sidebar de Informações -->
+        <aside class="negotiation-sidebar">
+            <div class="sidebar-section glass-card">
+                <h4>Parceiro</h4>
+                <div class="partner-info">
+                    <div class="partner-avatar" id="partnerAvatar">PN</div>
+                    <div class="partner-details">
+                        <span class="partner-name" id="partnerName">Parceiro</span>
+                        <span class="partner-company" id="partnerCompany">Empresa</span>
+                        <div class="partner-rating">
+                            <i class="fas fa-star"></i>
+                            <span id="partnerScore">4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section glass-card">
+                <h4>Detalhes do Negócio</h4>
+                <div class="detail-item">
+                    <span class="detail-label">Valor Inicial</span>
+                    <span class="detail-value" id="valorInicial">R$ 0,00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Valor Atual</span>
+                    <span class="detail-value highlight" id="valorAtual">R$ 0,00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Prazo</span>
+                    <span class="detail-value" id="prazoNeg">A definir</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Iniciada em</span>
+                    <span class="detail-value" id="dataInicio">--/--/----</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section glass-card">
+                <h4>Progresso</h4>
+                <div class="progress-steps">
+                    <div class="step completed" data-step="contato">
+                        <i class="fas fa-check"></i>
+                        <span>Contato</span>
+                    </div>
+                    <div class="step active" data-step="proposta">
+                        <i class="fas fa-circle"></i>
+                        <span>Proposta</span>
+                    </div>
+                    <div class="step" data-step="negociacao">
+                        <i class="fas fa-circle"></i>
+                        <span>Negociação</span>
+                    </div>
+                    <div class="step" data-step="contrato">
+                        <i class="fas fa-circle"></i>
+                        <span>Contrato</span>
+                    </div>
+                    <div class="step" data-step="pagamento">
+                        <i class="fas fa-circle"></i>
+                        <span>Pagamento</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-secondary btn-full" onclick="gerarContrato()">
+                    <i class="fas fa-file-contract"></i>
+                    Gerar Contrato
+                </button>
+                <button class="btn btn-danger btn-full" onclick="cancelarNegociacao()">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+            </div>
+        </aside>
+
+        <!-- Área de Chat -->
+        <main class="chat-area">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Mensagens preenchidas via JS -->
+            </div>
+
+            <div class="chat-input-area glass-card">
+                <div class="input-actions">
+                    <button class="btn btn-ghost btn-sm" onclick="anexarArquivo()" title="Anexar arquivo">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="btn btn-ghost btn-sm" onclick="inserirTemplate()" title="Template de mensagem">
+                        <i class="fas fa-magic"></i>
+                    </button>
+                </div>
+                <div class="input-wrapper">
+                    <textarea id="chatInput" placeholder="Digite sua mensagem..." rows="1" onkeydown="handleChatKey(event)"></textarea>
+                    <button class="btn btn-primary btn-send" onclick="enviarMensagem()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Painel de Propostas -->
+        <aside class="proposals-panel glass-card" id="proposalsPanel">
+            <div class="panel-header">
+                <h4>Histórico de Propostas</h4>
+                <button class="btn btn-ghost btn-sm" onclick="toggleProposals()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="proposals-list" id="proposalsList">
+                <!-- Propostas preenchidas via JS -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal de Proposta -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="modal glass-card" id="modalProposta">
+        <div class="modal-header">
+            <h3>Nova Proposta</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="formProposta" onsubmit="enviarProposta(event)">
+            <div class="form-group">
+                <label>Tipo de Proposta</label>
+                <select name="tipoProposta" id="tipoProposta" onchange="atualizarFormProposta()">
+                    <option value="preco">Ajuste de Preço</option>
+                    <option value="prazo">Ajuste de Prazo</option>
+                    <option value="condicoes">Condições Comerciais</option>
+                    <option value="completa">Proposta Completa</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="grupoValor">
+                <label>Valor Proposto (R$)</label>
+                <input type="number" name="valor" id="propValor" required>
+                <div class="valor-comparacao" id="valorComparacao"></div>
+            </div>
+
+            <div class="form-group" id="grupoPrazo">
+                <label>Prazo de Entrega</label>
+                <select name="prazo" id="propPrazo">
+                    <option value="imediato">Imediato</option>
+                    <option value="7dias">7 dias úteis</option>
+                    <option value="15dias">15 dias úteis</option>
+                    <option value="30dias">30 dias úteis</option>
+                    <option value="60dias">60 dias úteis</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Condições de Pagamento</label>
+                <select name="pagamento" id="propPagamento">
+                    <option value="avista">À vista</option>
+                    <option value="3070">30% entrada + 70% entrega</option>
+                    <option value="3060">30/60/90 dias</option>
+                    <option value="personalizado">Personalizado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Observações</label>
+                <textarea name="observacoes" rows="3" placeholder="Detalhes adicionais da proposta..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="ultimaProposta">
+                    Esta é minha última proposta (take it or leave it)
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Enviar Proposta
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Modal Video -->
+    <div class="modal modal-video" id="modalVideo">
+        <div class="video-container">
+            <div class="video-local" id="videoLocal">
+                <i class="fas fa-user"></i>
+                <span>Você</span>
+            </div>
+            <div class="video-remote" id="videoRemote">
+                <i class="fas fa-user"></i>
+                <span id="remoteName">Parceiro</span>
+            </div>
+            <div class="video-controls">
+                <button class="btn btn-danger btn-circle" onclick="encerrarVideo()">
+                    <i class="fas fa-phone-slash"></i>
+                </button>
+                <button class="btn btn-secondary btn-circle" onclick="toggleMute()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="btn btn-secondary btn-circle" onclick="toggleVideo()">
+                    <i class="fas fa-video"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/negociacao.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato Digital - TradeFlow</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="contract-body">
+    <div class="contract-container">
+        <!-- Header -->
+        <header class="contract-header">
+            <div class="header-brand">
+                <i class="fas fa-handshake"></i>
+                <span>TradeFlow Contratos Digitais</span>
+            </div>
+            <div class="contract-actions">
+                <button class="btn btn-secondary" onclick="downloadPDF()">
+                    <i class="fas fa-download"></i>
+                    Baixar PDF
+                </button>
+                <button class="btn btn-primary" onclick="finalizarAssinatura()" id="btnFinalizar">
+                    <i class="fas fa-signature"></i>
+                    Finalizar Assinatura
+                </button>
+            </div>
+        </header>
+
+        <!-- Contrato -->
+        <div class="contract-document glass-card">
+            <div class="contract-watermark" id="watermark">RASCUNHO</div>
+            
+            <div class="contract-content" id="contractContent">
+                <h1>CONTRATO DE COMPRA E VENDA COMERCIAL</h1>
+                
+                <div class="contract-parties">
+                    <div class="party">
+                        <h4>CONTRATANTE (COMPRADOR)</h4>
+                        <p><strong>Nome:</strong> <span id="nomeComprador">[Nome do Comprador]</span></p>
+                        <p><strong>CNPJ/CPF:</strong> <span id="docComprador">[Documento]</span></p>
+                        <p><strong>Endereço:</strong> <span id="endComprador">[Endereço]</span></p>
+                    </div>
+                    
+                    <div class="party">
+                        <h4>CONTRATADO (VENDEDOR)</h4>
+                        <p><strong>Nome:</strong> <span id="nomeVendedor">[Nome do Vendedor]</span></p>
+                        <p><strong>CNPJ/CPF:</strong> <span id="docVendedor">[Documento]</span></p>
+                        <p><strong>Endereço:</strong> <span id="endVendedor">[Endereço]</span></p>
+                    </div>
+                </div>
+
+                <div class="contract-clauses">
+                    <h4>CLÁUSULA 1 - OBJETO</h4>
+                    <p>O presente contrato tem como objeto a compra e venda dos seguintes itens/serviços:</p>
+                    <div class="contract-object" id="objetoContrato">
+                        [Descrição detalhada do objeto da negociação]
+                    </div>
+
+                    <h4>CLÁUSULA 2 - PREÇO E CONDIÇÕES DE PAGAMENTO</h4>
+                    <p><strong>Valor Total:</strong> <span id="valorContrato">R$ 0,00</span></p>
+                    <p><strong>Condições:</strong> <span id="condicoesPagamento">[Condições]</span></p>
+                    <p>O pagamento será processado via escrow TradeFlow, sendo liberado conforme milestones acordados.</p>
+
+                    <h4>CLÁUSULA 3 - PRAZO DE ENTREGA</h4>
+                    <p>O prazo para entrega/Execução é de <span id="prazoContrato">[Prazo]</span> dias corridos a partir da assinatura deste contrato e confirmação do pagamento.</p>
+
+                    <h4>CLÁUSULA 4 - OBRIGAÇÕES DAS PARTES</h4>
+                    <p><strong>Do Vendedor:</strong> Entregar o objeto nas condições acordadas, garantir qualidade e fornecer suporte quando aplicável.</p>
+                    <p><strong>Do Comprador:</strong> Efetuar o pagamento conforme condições estabelecidas e aceitar entrega conforme especificações.</p>
+
+                    <h4>CLÁUSULA 5 - RESCISÃO E PENALIDADES</h4>
+                    <p>Em caso de descumprimento, a parte infratora pagará multa de 10% sobre o valor do contrato, além de indenização por perdas e danos.</p>
+
+                    <h4>CLÁUSULA 6 - FORO</h4>
+                    <p>Fica eleito o foro da comarca de [Cidade], para dirimir quaisquer questões oriundas deste contrato.</p>
+                </div>
+
+                <div class="contract-signatures">
+                    <div class="signature-box">
+                        <div class="signature-line" id="assinaturaComprador"></div>
+                        <p>Assinatura do Comprador</p>
+                        <span class="signature-date" id="dataAssinaturaComprador">--/--/----</span>
+                    </div>
+                    
+                    <div class="signature-box">
+                        <div class="signature-line" id="assinaturaVendedor"></div>
+                        <p>Assinatura do Vendedor</p>
+                        <span class="signature-date" id="dataAssinaturaVendedor">--/--/----</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de Assinatura -->
+        <div class="signature-panel glass-card" id="signaturePanel">
+            <h3>Sua Assinatura Digital</h3>
+            <p>Desenhe sua assinatura no quadro abaixo:</p>
+            
+            <div class="signature-pad-container">
+                <canvas id="signaturePad" width="600" height="200"></canvas>
+                <button class="btn btn-ghost btn-sm btn-clear" onclick="limparAssinatura()">
+                    <i class="fas fa-eraser"></i>
+                    Limpar
+                </button>
+            </div>
+
+            <div class="signature-actions">
+                <button class="btn btn-secondary" onclick="usarAssinaturaSalva()">
+                    <i class="fas fa-history"></i>
+                    Usar Assinatura Salva
+                </button>
+                <button class="btn btn-primary" onclick="salvarAssinatura()">
+                    <i class="fas fa-check"></i>
+                    Confirmar Assinatura
+                </button>
+            </div>
+
+            <div class="security-info">
+                <i class="fas fa-shield-alt"></i>
+                <span>Esta assinatura é criptografada e possui validade jurídica conforme MP 2.200-2/2001</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/contratos.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
